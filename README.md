@@ -4,7 +4,7 @@ Fix overscan and cropped screen edges on an Android TV or Google TV box connecte
 
 The TV app can connect to local ADB on port 5555 directly on the streamer — with no computer and over either Ethernet or Wi-Fi — or you can use the console utility from a computer to guide you through ADB setup, install the APK, and start display control. Adjust the left, right, top, and bottom margins in pixels, then select **Done**.
 
-**Requires Android TV 14 and ADB. No root required.** Tested on Google TV Streamer with a ZEEMR Z1 Pro projector at 1920 × 1080. Other Android TV boxes are unverified.
+**Requires Android TV 14 and ADB. No root required.** Tested on Google TV Streamer with a ZEEMR Z1 Pro projector at 1920 × 1080, and on Chromecast with Google TV (`sabrina`) at 1920 × 1080. Other Android TV boxes are unverified.
 
 ![Android TV Overscan app with a screen calibration grid, four margin controls, and a Done button](docs/images/overscan-calibration.png)
 
@@ -92,7 +92,7 @@ The controller stays alive after the console exits and while other TV apps are o
 ## Requirements and compatibility
 
 - Computer: Python 3.9+, macOS, Linux, or Windows. No Python packages or shell extensions are required. The CLI invokes the system's ADB executable.
-- TV: Android TV 14, one physical HDMI display, and authorized ADB access. The first verified device is Google TV Streamer connected to a ZEEMR Z1 Pro at 1920 × 1080.
+- TV: Android TV 14, one physical HDMI display, and authorized ADB access. Verified on Google TV Streamer connected to a ZEEMR Z1 Pro at 1920 × 1080, and on Chromecast with Google TV (`sabrina`) at 1920 × 1080 over Wireless debugging.
 - Root is not required. The standard Android TV app alone cannot change the whole system's output, so an ADB shell process performs the privileged calls.
 - Physical and logical display dimensions must match. Existing custom `wm size` overrides are rejected rather than silently changed.
 
@@ -102,7 +102,7 @@ The controller watches for display state and mode changes and reloads the saved 
 
 ### Does it fix Chromecast, NVIDIA SHIELD, or Xiaomi TV Box overscan?
 
-Only Google TV Streamer has been tested with this app. Chromecast with Google TV, NVIDIA SHIELD, Xiaomi TV Box, and other Android TV devices are unverified. Android TV 14 is required; devices running other Android versions are currently rejected.
+Google TV Streamer and Chromecast with Google TV (`sabrina`) have been tested with this app. NVIDIA SHIELD, Xiaomi TV Box, and other Android TV devices are unverified. Android TV 14 is required; devices running other Android versions are currently rejected.
 
 The overscan problem itself also affects other manufacturers' boxes. For example, [Xiaomi documents incomplete pictures when its box is connected to a TV](https://www.mi.com/global/support/faq/details/KA-548390/). That does not establish compatibility with this app.
 
